@@ -1,11 +1,11 @@
 # STATUS — 进度看板
 
 > 多 agent / 跨会话的实时同步点。**开工先读这里,收尾更新这里。**
-> 最后更新:2026-09-07
+> 最后更新:2026-12-25
 
 ## 当前焦点
 
-**BytePlus 云发布管线交付**(ADR 0015):CI 绿后 GitHub Actions SSH 发布到 ECS + 服务器 systemd 轮询兜底;auto-deploy.sh 泛化为 macOS/Linux 通用;ECS 实机操作待用户确认。P4 剩余:离线壳、通知推送、自动记账(见路线图)。
+**流水搜索/筛选交付**:独立页 `/search`(关键词匹配备注/商户/分类名 + 类型/分类筛选,全历史范围),首页 🔍 入口,TC-S 5 例。P0 记账块需求全部落地。P4 剩余:离线壳、通知推送、自动记账(见路线图)。
 
 ## 已完成 ✅
 
@@ -27,6 +27,7 @@
 - **单机版安卓适配**:补 viewport/charset meta(真机不再缩成桌面版);localStorage 不可用(content:// 不透明来源)时降级内存存储 + 琥珀提示条,页面保持完整可用;文档三方式指引(Artifact / file:// / Termux 静态服务,含选择表与实机待确认注)
 - **CI/CD 管线**:GitHub Actions(`.github/workflows/ci.yml`:push/PR → lint + 构建 + 72 E2E + 7 单测,失败上传报告产物);MacBook 自动部署(`scripts/auto-deploy.sh` + launchd `com.jizhangben.deploy` 每 10 分钟:拉取→迁移→构建→重启,构建失败回滚上一版);[极简需求清单.md](极简需求清单.md) 一页版需求对照
 - **BytePlus 云发布管线**(ADR 0015,可选形态):`deploy-byteplus.yml`(CI 绿后 SSH 发布,未配 secrets 安静跳过)+ `byteplus-setup-server.sh`(Ubuntu ECS 一键:Node20 + systemd 常驻/每日备份/10 分钟轮询兜底 + sudoers 白名单)+ auto-deploy.sh 泛化(launchctl/systemctl 按平台分支);[部署-BytePlus.md](部署-BytePlus.md) 全流程指南(安全组只开 22、Tailscale 内网、数据上云取舍)
+- **流水搜索/筛选**:`/search` 独立页(关键词 LIKE 备注/商户 + 分类名命中展开、类型 chips、分类下拉,URL 驱动可回退;全历史范围,上限 200 条,支出/收入合计行);复用 `TransactionList`(批量操作在搜索结果同样可用);首页 hero 🔍 入口;TC-S 5 例
 - **文档/记忆体系**:规范 + adr + memory + journal + STATUS + README + 页面流程图 SVG
 
 ## 进行中 🔧
@@ -41,7 +42,7 @@
 > P3 / P4 完整演进规划见 [路线图.md](路线图.md)。
 
 - P4 剩余:离线壳(Service Worker)、通知推送、自动记账
-- 可选增强:基金快照行内编辑、流水搜索/筛选 UI(分类/账户管理与导出 CSV 均已落地)
+- 可选增强:基金快照行内编辑、搜索的账户/时间段筛选(关键词/类型/分类已落地)
 
 ## 观察项 👀
 
@@ -53,5 +54,5 @@
 
 ## 关键指标
 
-- 测试:72 E2E(+TC-CM 4;+TC-EX 3;+TC-AI 3;+TC-PW 3;+TC-AX 4;TC-N 3 / TC-T 7 / TC-O 5 / TC-B 5 / TC-F 7 / TC-A 4 / TC-BG 5 / TC-RC 5 / TC-AU 6 / TC-NW 3 / TC-RP 5)+ 7 单测,最近一次全绿;报告见 [测试报告.md](测试报告.md)(`npm run test:doc` 生成)
+- 测试:77 E2E(+TC-S 5;+TC-CM 4;+TC-EX 3;+TC-AI 3;+TC-PW 3;+TC-AX 4;TC-N 3 / TC-T 7 / TC-O 5 / TC-B 5 / TC-F 7 / TC-A 4 / TC-BG 5 / TC-RC 5 / TC-AU 6 / TC-NW 3 / TC-RP 5)+ 7 单测,最近一次全绿;报告见 [测试报告.md](测试报告.md)(`npm run test:doc` 生成)
 - 数据表:11;E2E 用例组:11

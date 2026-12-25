@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { resetData } from "./helpers";
 
 // 导出 CSV —— 对应 docs/测试用例.md TC-EX 组

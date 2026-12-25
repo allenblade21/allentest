@@ -105,8 +105,15 @@ export default async function HomePage({
           <span className="font-bold">{year}年{Number(mon)}月</span>
           <Link href={`/?month=${shiftMonth(month, 1)}`} className="px-1 text-xl text-neutral-400">›</Link>
           <Link
-            href="/import"
+            href="/search"
+            aria-label="搜索"
             className="ml-auto rounded-lg bg-neutral-100 px-3 py-1.5 text-sm font-medium dark:bg-neutral-800"
+          >
+            🔍
+          </Link>
+          <Link
+            href="/import"
+            className="rounded-lg bg-neutral-100 px-3 py-1.5 text-sm font-medium dark:bg-neutral-800"
           >
             ⤓ 导入
           </Link>
